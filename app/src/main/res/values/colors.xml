@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Lucid Scholar Color System -->
+    <color name="colorPrimary">#0058BE</color>
+    <color name="colorPrimaryDark">#003F8A</color>
+    <color name="colorAccent">#006C49</color>
+    <color name="colorBackground">#F9F9FF</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Lucid Scholar Tokens -->
+    <color name="ls_primary">#0058BE</color>
+    <color name="ls_primary_container">#2170E4</color>
+    <color name="ls_secondary">#006C49</color>
+    <color name="ls_tertiary">#825100</color>
+    <color name="ls_surface">#F9F9FF</color>
+    <color name="ls_surface_container_low">#F2F3FD</color>
+    <color name="ls_surface_container">#ECEDF7</color>
+    <color name="ls_surface_container_high">#E6E7F2</color>
+    <color name="ls_surface_container_highest">#E1E2EC</color>
+    <color name="ls_surface_container_lowest">#FFFFFF</color>
+    <color name="ls_on_surface">#191B23</color>
+    <color name="ls_on_surface_variant">#424754</color>
+    <color name="ls_outline">#727785</color>
+    <color name="ls_outline_variant">#C2C6D6</color>
+</resources>

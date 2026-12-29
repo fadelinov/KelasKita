@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    PERBAIKAN:
+    - Root diganti CoordinatorLayout agar BottomNav mengapung di bawah dengan benar.
+    - Tambah BottomNavigationView modern di bawah layar.
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F9F9FF">
+
+    <!-- Top AppBar -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:elevation="0dp"
+        android:backgroundTint="#F9F9FF">
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="#F9F9FF"
+            app:titleTextColor="#0058BE"/>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Konten -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="80dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Greeting -->
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Welcome back,"
+                    android:textSize="14sp" android:textColor="#424754"/>
+                <TextView android:id="@+id/tvNamaPengajar"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textSize="28sp" android:textStyle="bold"
+                    android:textColor="#0058BE" android:letterSpacing="-0.02"
+                    android:layout_marginBottom="4dp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Your next lecture starts soon."
+                    android:textSize="13sp" android:textColor="#727785"
+                    android:layout_marginBottom="20dp"/>
+
+                <!-- Quick Stats -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="20dp">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginEnd="8dp"
+                        app:cardCornerRadius="20dp" app:cardElevation="2dp"
+                        app:cardBackgroundColor="#FFFFFF">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="vertical" android:padding="16dp">
+                            <TextView android:id="@+id/tvCountKelas"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="0" android:textSize="32sp" android:textStyle="bold"
+                                android:textColor="#006C49"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="KELAS HARI INI" android:textSize="9sp"
+                                android:textColor="#727785" android:textStyle="bold" android:letterSpacing="0.08"/>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginStart="8dp"
+                        app:cardCornerRadius="20dp" app:cardElevation="4dp"
+                        app:cardBackgroundColor="#2170E4">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="vertical" android:padding="16dp">
+                            <TextView android:id="@+id/tvPersenHadir"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="0%" android:textSize="32sp" android:textStyle="bold"
+                                android:textColor="#FFFFFF"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="KEHADIRAN" android:textSize="9sp"
+                                android:textColor="#FFFFFFCC" android:textStyle="bold" android:letterSpacing="0.08"/>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+
+                <!-- Next Session card -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    app:cardCornerRadius="20dp" app:cardElevation="2dp"
+                    app:cardBackgroundColor="#F2F3FD"
+                    android:layout_marginBottom="24dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:padding="16dp"
+                        android:gravity="center_vertical">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:id="@+id/tvNextSessionTitle"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Tidak ada sesi" android:textSize="12sp"
+                                android:textStyle="bold" android:textColor="#191B23"/>
+                            <TextView android:id="@+id/tvNextSessionSub"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Jadwal Kosong" android:textSize="15sp"
+                                android:textStyle="bold" android:textColor="#0058BE"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Ketuk untuk lihat detail" android:textSize="11sp"
+                                android:textColor="#727785"/>
+                        </LinearLayout>
+                        <TextView android:id="@+id/tvNextSessionTime"
+                            android:layout_width="48dp" android:layout_height="48dp"
+                            android:gravity="center" android:text="--"
+                            android:textSize="12sp" android:textStyle="bold"
+                            android:textColor="#0058BE"
+                            android:background="@drawable/ls_ring_badge"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Section Label -->
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Menu Utama" android:textSize="18sp"
+                    android:textStyle="bold" android:textColor="#191B23"
+                    android:letterSpacing="-0.01"
+                    android:layout_marginBottom="14dp"/>
+
+                <!-- Kirim Pengumuman card -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardPengumuman"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    app:cardCornerRadius="20dp" app:cardElevation="2dp"
+                    app:cardBackgroundColor="#FFFFFF"
+                    android:clickable="true" android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:layout_marginBottom="16dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:padding="16dp"
+                        android:gravity="center_vertical">
+                        <LinearLayout android:layout_width="44dp" android:layout_height="44dp"
+                            android:gravity="center" android:background="@drawable/ls_icon_bg_green"
+                            android:layout_marginEnd="14dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="📢" android:textSize="22sp"/>
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Kirim Pengumuman" android:textSize="15sp"
+                                android:textStyle="bold" android:textColor="#191B23"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Kirim notifikasi real-time ke semua siswa"
+                                android:textSize="12sp" android:textColor="#727785"/>
+                        </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="›" android:textSize="24sp" android:textColor="#0058BE"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Menu Grid -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="12dp">
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardJadwal"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginEnd="8dp"
+                        app:cardCornerRadius="20dp" app:cardElevation="2dp"
+                        app:cardBackgroundColor="#FFFFFF"
+                        android:clickable="true" android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="vertical" android:padding="16dp">
+                            <LinearLayout android:layout_width="40dp" android:layout_height="40dp"
+                                android:gravity="center" android:background="@drawable/ls_icon_bg_blue"
+                                android:layout_marginBottom="10dp">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="📅" android:textSize="20sp"/>
+                            </LinearLayout>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="New Schedule" android:textSize="13sp"
+                                android:textStyle="bold" android:textColor="#191B23"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Update jadwal" android:textSize="10sp"
+                                android:textColor="#727785"/>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardInputNilai"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:layout_marginStart="8dp"
+                        app:cardCornerRadius="20dp" app:cardElevation="2dp"
+                        app:cardBackgroundColor="#FFFFFF"
+                        android:clickable="true" android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="vertical" android:padding="16dp">
+                            <LinearLayout android:layout_width="40dp" android:layout_height="40dp"
+                                android:gravity="center" android:background="@drawable/ls_icon_bg_green"
+                                android:layout_marginBottom="10dp">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="✏️" android:textSize="20sp"/>
+                            </LinearLayout>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Input Nilai" android:textSize="13sp"
+                                android:textStyle="bold" android:textColor="#191B23"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Grade otomatis" android:textSize="10sp"
+                                android:textColor="#727785"/>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+
+                <!-- Daftar Nilai card -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardLihatNilai"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    app:cardCornerRadius="20dp" app:cardElevation="2dp"
+                    app:cardBackgroundColor="#FFFFFF"
+                    android:clickable="true" android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:layout_marginBottom="12dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:padding="16dp"
+                        android:gravity="center_vertical">
+                        <LinearLayout android:layout_width="44dp" android:layout_height="44dp"
+                            android:gravity="center" android:background="@drawable/ls_icon_bg_orange"
+                            android:layout_marginEnd="14dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="📊" android:textSize="22sp"/>
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Daftar Nilai" android:textSize="15sp"
+                                android:textStyle="bold" android:textColor="#191B23"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Lihat semua nilai yang sudah diinput"
+                                android:textSize="12sp" android:textColor="#727785"/>
+                        </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="›" android:textSize="24sp" android:textColor="#0058BE"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Rekap Presensi card -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardRekapPresensi"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    app:cardCornerRadius="20dp" app:cardElevation="2dp"
+                    app:cardBackgroundColor="#FFFFFF"
+                    android:clickable="true" android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:layout_marginBottom="12dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:padding="16dp"
+                        android:gravity="center_vertical">
+                        <LinearLayout android:layout_width="44dp" android:layout_height="44dp"
+                            android:gravity="center" android:background="@drawable/ls_icon_bg_blue"
+                            android:layout_marginEnd="14dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="📸" android:textSize="22sp"/>
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Rekap Presensi" android:textSize="15sp"
+                                android:textStyle="bold" android:textColor="#191B23"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Lihat foto dan kehadiran siswa"
+                                android:textSize="12sp" android:textColor="#727785"/>
+                        </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="›" android:textSize="24sp" android:textColor="#0058BE"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- BARU: Bottom Navigation Bar -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#FFFFFF"
+        app:menu="@menu/menu_nav_pengajar"
+        app:itemIconTint="@color/nav_item_color"
+        app:itemTextColor="@color/nav_item_color"
+        app:itemBackground="@null"
+        app:elevation="8dp"
+        app:labelVisibilityMode="labeled" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

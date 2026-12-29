@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1015420677000",
+    "project_id": "kelaskita-d69ca",
+    "storage_bucket": "kelaskita-d69ca.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1015420677000:android:99cb233b2427a5c1f4e83d",
+        "android_client_info": {
+          "package_name": "com.sekolah.jadwalpelajaran"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9v2f5K2lE2hfV4IKltNpSAQqUk3vDs6U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KelasKita</string>
+    <string name="presensi_dengan_foto">PRESENSI DENGAN FOTO</string>
+    <string name="ambil_foto_instruksi">Ambil foto wajah Anda untuk presensi</string>
+    <string name="posisi_foto_instruksi">Posisikan wajah di tengah dan tekan tombol foto</string>
+    <string name="ambil_foto_btn">📸  Ambil Foto</string>
+    <string name="ulang_foto_btn">🔄  Ulang</string>
+    <string name="kirim_absen_btn">✅  Kirim Absen</string>
+
+    <string name="ubah_password_title">Ubah Password</string>
+    <string name="password_baru_hint">Password Baru</string>
+    <string name="simpan">Simpan</string>
+    <string name="batal">Batal</string>
+    <string name="error_password_kosong">Password tidak boleh kosong!</string>
+    <string name="msg_password_berhasil">Password berhasil diubah!</string>
+    <string name="msg_password_gagal">Gagal mengubah password!</string>
+</resources>

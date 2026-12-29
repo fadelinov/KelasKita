@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingVertical="10dp">
+
+    <View
+        android:id="@+id/viewStatusDot"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:background="@drawable/ls_circle_green"
+        android:layout_marginEnd="12dp"/>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvHistoryTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Absen Masuk Sekolah"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#191B23"/>
+
+        <TextView
+            android:id="@+id/tvHistoryDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Terverifikasi • Hari ini"
+            android:textSize="11sp"
+            android:textColor="#727785"/>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvHistoryStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hadir"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:textColor="#22C55E"
+        android:background="@drawable/ls_badge_bg"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="4dp"/>
+
+</LinearLayout>

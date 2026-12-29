@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BARU: Bottom Navigation Menu untuk Dashboard Siswa -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_beranda"
+        android:icon="@android:drawable/ic_menu_today"
+        android:title="Beranda" />
+    <item
+        android:id="@+id/nav_jadwal"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="Jadwal" />
+    <item
+        android:id="@+id/nav_presensi"
+        android:icon="@android:drawable/ic_menu_camera"
+        android:title="Presensi" />
+    <item
+        android:id="@+id/nav_nilai"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:title="Nilai" />
+    <item
+        android:id="@+id/nav_logout"
+        android:icon="@android:drawable/ic_menu_close_clear_cancel"
+        android:title="Keluar" />
+</menu>
